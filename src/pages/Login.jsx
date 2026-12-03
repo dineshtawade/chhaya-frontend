@@ -1,10 +1,23 @@
 import { useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import api from "../services/api";
+
+const getStoredAuth = () => {
+    const token = localStorage.getItem("token");
+    if (!token) return null;
+
+    try {
+        const user = JSON.parse(localStorage.getItem("user") || "null");
+        return user ? { token, user } : null;
+    } catch {
+        return null;
+    }
+};
 
 const Login = () => {
     const navigate = useNavigate();
     const location = useLocation();
+    const existingAuth = getStoredAuth();
 
     const [form, setForm] = useState({
         identifier: "",
@@ -13,6 +26,14 @@ const Login = () => {
 
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
+
+    if (existingAuth) {
+        const returnTo = location.state?.from;
+        const target = returnTo
+            ? `${returnTo.pathname}${returnTo.search || ""}`
+            : (existingAuth.user.role === "admin" ? "/admin" : "/profile");
+        return <Navigate to={target} replace />;
+    }
 
     const handleChange = (e) => {
         setForm({

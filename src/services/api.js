@@ -17,4 +17,24 @@ api.interceptors.request.use((config) => {
     return config;
 });
 
+api.interceptors.response.use(
+    (response) => response,
+    (error) => {
+        const status = error.response?.status;
+        const requestUrl = error.config?.url || "";
+        const isAuthAttempt = requestUrl.includes("/auth/login") || requestUrl.includes("/auth/register");
+
+        if (status === 401 && !isAuthAttempt) {
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+
+            if (["/admin", "/user", "/profile"].some((path) => window.location.pathname.startsWith(path))) {
+                window.location.replace("/login");
+            }
+        }
+
+        return Promise.reject(error);
+    }
+);
+
 export default api;
