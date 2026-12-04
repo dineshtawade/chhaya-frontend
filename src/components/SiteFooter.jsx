@@ -31,7 +31,7 @@ const SiteFooter = ({ studio = defaultStudioContent.studio }) => {
             <div className="site-footer-main">
                 <div className="site-footer-brand-block">
                     <Link className="footer-brand" to="/">
-                        <span className="footer-brand-mark"><Camera size={19} /></span>
+                        <span className="footer-brand-mark"><img className="brand-logo-img" src="/logo.png" alt="" /></span>
                         <span>{studio.name || defaultStudioContent.studio.name}</span>
                     </Link>
                     <p>Photographs that bring you right back to how it felt.</p>

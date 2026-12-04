@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, CalendarDays, Camera, Check, ChevronDown, CircleHelp, Film, Image, LayoutDashboard, MapPin, Menu, MessageSquareQuote, Package, PanelsTopLeft, Pencil, Plus, Save, Trash2, Upload, Users, X } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Check, ChevronDown, CircleHelp, Film, Image, LayoutDashboard, MapPin, Menu, MessageSquareQuote, Package, PanelsTopLeft, Pencil, Plus, Save, Trash2, Upload, Users, X } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import Navbar from "../../components/Navbar";
 import BookingPushSetup from "../../components/BookingPushSetup";
@@ -575,7 +575,7 @@ const AdminDashboard = () => {
             <Navbar />
             <div className="admin-workspace">
                 <aside className={`admin-sidebar${mobileMenuOpen ? " admin-sidebar-open" : ""}`}>
-                    <div className="admin-sidebar-brand"><span><Camera size={19} /></span><div><strong>Chhaya Picture</strong><small>ADMIN WORKSPACE</small></div></div>
+                    <div className="admin-sidebar-brand"><span><img className="brand-logo-img" src="/logo.png" alt="" /></span><div><strong>Chhaya Picture</strong><small>ADMIN WORKSPACE</small></div></div>
                     <div className="admin-mobile-menu-bar">
                         <span className="admin-mobile-current">{currentPageTitle}</span>
                         <button

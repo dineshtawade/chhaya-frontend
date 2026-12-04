@@ -211,7 +211,7 @@ const StudioSectionPage = ({ section }) => {
             {error && <div className="api-warning" role="status"><span>Showing saved studio content while the server reconnects.</span></div>}
             <header className="public-nav public-nav-inner">
                 <Link className="public-brand" to="/" onClick={closeMenu}>
-                    <span className="public-brand-icon"><Camera size={19} /></span>
+                    <span className="public-brand-icon"><img className="brand-logo-img" src="/logo.png" alt="" /></span>
                     <span>{studio.name || defaultStudioContent.studio.name}</span>
                 </Link>
                 <button className="mobile-menu-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>

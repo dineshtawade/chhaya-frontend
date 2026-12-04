@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { Camera, LogOut, User } from "lucide-react";
+import { LogOut, User } from "lucide-react";
 
 const getStoredUser = () => {
     try {
@@ -23,7 +23,7 @@ const Navbar = () => {
     return (
         <header className="site-nav">
             <Link className="site-brand" to="/">
-                <span className="site-brand-mark"><Camera size={19} /></span>
+                <span className="site-brand-mark"><img className="brand-logo-img" src="/logo.png" alt="" /></span>
                 <span>Chhaya<span className="brand-light">Picture</span></span>
             </Link>
             <nav className="site-nav-links" aria-label="Main navigation">

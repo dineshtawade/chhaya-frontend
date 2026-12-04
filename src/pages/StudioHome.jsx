@@ -292,7 +292,7 @@ const StudioHome = () => {
             )}
             <header className="public-nav">
                 <a className="public-brand" href="#top" onClick={closeMenu}>
-                    <span className="public-brand-icon"><Camera size={19} /></span>
+                    <span className="public-brand-icon"><img className="brand-logo-img" src="/logo.png" alt="" /></span>
                     <span>{studio.name || defaultStudioContent.studio.name}</span>
                 </a>
                 <button className="mobile-menu-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen((open) => !open)}>
